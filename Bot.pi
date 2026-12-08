@@ -1,0 +1,23 @@
+
+import asyncio
+import logging
+from telegram import Update
+from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
+logging.basicConfig(
+format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+level=logging.INFO
+)
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+await update.message.reply_text('Welcome! Use /getmail to buy a Gmail account.')
+async def get_mail(update: Update, context: ContextTypes.DEFAULT_TYPE):
+await update.message.reply_text('Processing your request...')
+# Here you will add the logic to call Loska API
+await update.message.reply_text('Here is your Gmail and OTP placeholder.')
+if name == 'main':
+application = ApplicationBuilder().token('YOUR_BOT_TOKEN_HERE').build()
+start_handler = CommandHandler('start', start)
+mail_handler = CommandHandler('getmail', get_mail)
+application.add_handler(start_handler)
+application.add_handler(mail_handler)
+application.run_polling()
+Remember to replace '9044888371:AAGfqWPvBH4opVfpxe0CMDk7M2CcnWkixNU' with the actual token you got from BotFather.
